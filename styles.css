@@ -166,3 +166,5 @@ h1,h2,h3 { line-height:1.12; }
   html { scroll-behavior:auto; }
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+/* Clear emphasis for the birthday milestone without changing the existing palette. */
+.hero-tagline { margin: -4px 0 16px; color: #98701f; font-size: clamp(13px, 1.5vw, 16px); font-weight: 850; letter-spacing: .13em; }

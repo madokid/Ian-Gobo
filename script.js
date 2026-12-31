@@ -64,12 +64,12 @@
   // The administrator changes the destination in site-config.js.
   const formLink = document.getElementById('google-form-link');
   const status = document.getElementById('form-status');
-  const configured = window.FOUNDATION_CONFIG?.googleFormUrl;
+  const configured = window.FOUNDATION_CONFIG?.microsoftFormUrl;
   if (formLink && status) {
-    if (configured && /^https:\/\/docs\.google\.com\/forms\//i.test(configured)) {
+    if (configured && /^https:\/\/forms\.cloud\.microsoft\/r\//i.test(configured)) {
       formLink.href = configured;
       formLink.hidden = false;
-      status.textContent = 'Your beneficiary form is ready. Tap the button to continue to Google Forms.';
+      status.textContent = 'Your beneficiary form is ready. Tap the button to continue to Microsoft Forms.';
     } else {
       status.textContent = 'The online form link has not been added yet. Please contact the foundation or an assessor for help.';
     }
