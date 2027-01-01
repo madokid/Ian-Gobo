@@ -69,31 +69,36 @@
     });
   });
 
-  // Founder portrait blows out the three finale candles after a cheek-puff beat.
+  // The supplied founder-and-cake photograph is one flattened image. Animate a visible breeze from the lips to the candle row; do not fake separate head/cheek movement that the image cannot support.
   const blowButton = document.getElementById('blow-candles');
-  const founderCartoon = document.querySelector('.founder-cartoon');
-  const finaleCandles = Array.from(document.querySelectorAll('.finale-cake .candle'));
-  if (blowButton && founderCartoon && finaleCandles.length) {
-    let finaleOut = false;
+  const photoStage = document.getElementById('birthday-photo-stage');
+  if (blowButton && photoStage) {
+    let candlesOut = false;
     let blowing = false;
     const activateBlow = () => {
       if (blowing) return;
       blowing = true;
-      founderCartoon.classList.add('puff');
-      window.setTimeout(() => {
-        finaleOut = !finaleOut;
-        finaleCandles.forEach(c => c.classList.toggle('is-out', finaleOut));
-        founderCartoon.classList.remove('puff');
+      if (!candlesOut) {
+        photoStage.classList.remove('candles-out');
+        photoStage.classList.remove('blowing');
+        void photoStage.offsetWidth;
+        photoStage.classList.add('blowing');
+        window.setTimeout(() => {
+          photoStage.classList.add('candles-out');
+          photoStage.classList.remove('blowing');
+          candlesOut = true;
+          blowing = false;
+          blowButton.setAttribute('aria-label', 'Touch image to relight candles');
+        }, 1250);
+      } else {
+        photoStage.classList.remove('candles-out');
+        candlesOut = false;
         blowing = false;
-        blowButton.setAttribute('aria-label', finaleOut ? 'Touch image to relight candles' : 'Touch image to blow out candles');
-      }, 850);
+        blowButton.setAttribute('aria-label', 'Touch image to send a breeze toward the candles');
+      }
     };
     blowButton.addEventListener('click', activateBlow);
-    founderCartoon.addEventListener('click', activateBlow);
-    founderCartoon.setAttribute('role','button');
-    founderCartoon.setAttribute('tabindex','0');
-    founderCartoon.setAttribute('aria-label','Touch Dr. Ian Gobo cartoon to blow out or relight the candles');
-    founderCartoon.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateBlow(); } });
+    photoStage.addEventListener('click', activateBlow);
   }
 
   // The administrator changes the destination in site-config.js.
