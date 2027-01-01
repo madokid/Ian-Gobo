@@ -1,20 +1,22 @@
 IAN GOBO FOUNDATION WEBSITE — UPDATE REPORT
 
-Completed updates:
-- Preserved the existing Home, About and Registration pages, original CSS styling, images and assets.
-- Added homepage emphasis: “60 Starter Packs” and “TO MARK A 60TH BIRTHDAY”.
-- Removed the visible “Hold to pause” wording; the existing touch/hover pause behaviour remains in JavaScript.
-- Set registration destinations to https://forms.cloud.microsoft/r/jpKJgFfMeL across the navigation and homepage CTAs; registration page button reads the same URL from site-config.js.
-- Updated assessor labels to Mr. Dagogo, Miss Iyal and Rev. Precious. Telephone numbers were copied from the supplied empowerment flyer: +2347031510577, +2347065405892 and +2348068088683.
-- Retained the official foundation address and programme dates.
-- Updated administrator instructions for Microsoft Forms and static Render deployment.
+Implemented in this package:
+- Added the supplied Ian Gobo Foundation logo crop to the navigation header on Home, About and Registration.
+- Added the supplied white-and-gold birthday cake beside the 60 milestone. The cake artwork has three visible central candles.
+- Added the supplied founder cartoon portrait beside a second three-candle cake near the final registration call-to-action.
+- Added individual clickable main-cake candle controls, with extinguish/relight states and a small smoke animation.
+- Added a touch/keyboard-accessible finale interaction: the founder portrait visibly puffs before the three flames toggle.
+- Added the requested stacked film-poster instruction beside the founder cartoon.
+- Preserved the existing pages, branding palette, programme dates, registration URL, contacts, address and moving highlight rail.
 
 Checks performed:
-- JavaScript syntax check with Node.js.
-- Local image and navigation target checks across all three HTML pages.
-- Confirmed registration links use the exact supplied Microsoft Forms URL.
-- Confirmed the forbidden pause instruction is absent from visible page HTML.
-- Generated page previews from the actual HTML/CSS content.
+- Confirmed all three HTML pages and original CSS/JS/config files are present.
+- Confirmed all referenced local image files exist.
+- Confirmed the Microsoft Forms URL remains present in navigation and registration actions.
+- Confirmed programme dates and telephone links remain in the source.
+- Confirmed no “Hold to pause” wording remains.
+- JavaScript syntax checked with Node.js where available.
 
 Limitations:
-- Browser automation was blocked by the execution environment, so interactive browser testing on physical Android/iPhone devices and live submission through Microsoft Forms could not be completed here. The site is plain static HTML/CSS/JS and is prepared for static hosting.
+- No live browser/device automation was available in this packaging run; Android/iPhone visual behaviour has not been claimed as browser-tested.
+- The supplied cake source was adapted to retain three central candles; no new AI-generated artwork was created.

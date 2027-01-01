@@ -168,3 +168,23 @@ h1,h2,h3 { line-height:1.12; }
 }
 /* Clear emphasis for the birthday milestone without changing the existing palette. */
 .hero-tagline { margin: -4px 0 16px; color: #98701f; font-size: clamp(13px, 1.5vw, 16px); font-weight: 850; letter-spacing: .13em; }
+
+/* Foundation logo and birthday interactions */
+.brand-logo{width:176px;height:62px;object-fit:contain;object-position:left center;border-radius:4px}
+.brand-copy{display:none}
+.milestone-title{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.milestone-title h1{flex:1;min-width:0}
+.cake-widget{position:relative;display:inline-block;flex:0 0 auto}
+.cake-widget>img{display:block;width:100%;height:100%;object-fit:contain}
+.main-cake{width:clamp(118px,16vw,190px);height:190px;margin-top:8px}
+.candle-controls{position:absolute;inset:0;pointer-events:none}
+.candle{position:absolute;top:4%;width:19%;height:34%;border:0;padding:0;background:transparent;pointer-events:auto;cursor:pointer;border-radius:50%}
+.candle:nth-child(1){left:24%}.candle:nth-child(2){left:41%}.candle:nth-child(3){left:58%}
+.candle::after{content:"";position:absolute;left:50%;top:1%;transform:translateX(-50%);width:15px;height:23px;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 15%,#ffe66a 35%,#ff9b20 68%,rgba(255,145,0,0) 75%);filter:drop-shadow(0 0 8px #ffb52e);animation:flame 1s ease-in-out infinite alternate}
+.candle.is-out::after{opacity:0;animation:none}.candle.is-out::before{content:"〰";position:absolute;top:-4%;left:35%;color:#9b9b94;font-size:22px;opacity:.8;animation:smoke 1.3s ease-out forwards}
+@keyframes flame{from{transform:translateX(-50%) rotate(-5deg) scale(.92)}to{transform:translateX(-50%) rotate(5deg) scale(1.08)}}@keyframes smoke{to{transform:translateY(-22px);opacity:0}}
+.birthday-blow-section{padding:26px 0 10px;background:linear-gradient(120deg,#f5f0e3,#fffdf7)}
+.birthday-interactive-card{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,56px);max-width:780px;margin:auto;padding:20px 26px;border:1px solid #e4d4ad;border-radius:24px;background:#fff;box-shadow:var(--shadow)}
+.birthday-art{display:flex;align-items:end;gap:8px;min-width:0}.founder-cartoon{width:clamp(100px,17vw,175px);height:clamp(125px,20vw,205px);object-fit:contain;transition:transform .28s ease;transform-origin:50% 45%}.founder-cartoon.puff{transform:scale(1.04,1.02);filter:drop-shadow(0 0 8px rgba(198,154,59,.35))}.finale-cake{width:clamp(105px,16vw,160px);height:170px}.finale-cake .candle{height:35%}.blow-instruction{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:transparent;border:0;color:var(--leaf);font-family:Impact,"Arial Narrow",sans-serif;font-stretch:condensed;font-weight:900;font-size:clamp(21px,3.4vw,39px);line-height:.98;letter-spacing:.015em;text-shadow:2px 2px 0 var(--gold-light),0 3px 10px rgba(21,63,53,.12);cursor:pointer;text-align:left}.blow-instruction:focus-visible,.candle:focus-visible{outline:3px solid #b17e19;outline-offset:4px;border-radius:8px}
+@media(max-width:700px){.brand-logo{width:145px;height:54px}.milestone-title{align-items:center;gap:3px}.main-cake{width:108px;height:145px}.hero h1{font-size:clamp(38px,10vw,55px)}.hero h1 .hero-number{font-size:clamp(68px,18vw,96px)}.birthday-interactive-card{gap:12px;padding:16px 12px}.birthday-art{gap:0}.founder-cartoon{width:92px;height:135px}.finale-cake{width:94px;height:130px}.blow-instruction{font-size:clamp(19px,5.4vw,28px)}}
+@media(max-width:380px){.brand-logo{width:124px}.main-cake{width:92px}.birthday-interactive-card{gap:7px}.founder-cartoon{width:78px}.finale-cake{width:82px}.blow-instruction{font-size:18px}}

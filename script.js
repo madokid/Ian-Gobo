@@ -61,6 +61,41 @@
     rail.dataset.rotationInterval = String(railTimer);
   }
 
+  // Independent main-cake candles.
+  document.querySelectorAll('.main-cake .candle').forEach((candle, index) => {
+    candle.addEventListener('click', () => {
+      const out = candle.classList.toggle('is-out');
+      candle.setAttribute('aria-label', `${out ? 'Relight' : 'Extinguish'} candle ${index + 1}`);
+    });
+  });
+
+  // Founder portrait blows out the three finale candles after a cheek-puff beat.
+  const blowButton = document.getElementById('blow-candles');
+  const founderCartoon = document.querySelector('.founder-cartoon');
+  const finaleCandles = Array.from(document.querySelectorAll('.finale-cake .candle'));
+  if (blowButton && founderCartoon && finaleCandles.length) {
+    let finaleOut = false;
+    let blowing = false;
+    const activateBlow = () => {
+      if (blowing) return;
+      blowing = true;
+      founderCartoon.classList.add('puff');
+      window.setTimeout(() => {
+        finaleOut = !finaleOut;
+        finaleCandles.forEach(c => c.classList.toggle('is-out', finaleOut));
+        founderCartoon.classList.remove('puff');
+        blowing = false;
+        blowButton.setAttribute('aria-label', finaleOut ? 'Touch image to relight candles' : 'Touch image to blow out candles');
+      }, 850);
+    };
+    blowButton.addEventListener('click', activateBlow);
+    founderCartoon.addEventListener('click', activateBlow);
+    founderCartoon.setAttribute('role','button');
+    founderCartoon.setAttribute('tabindex','0');
+    founderCartoon.setAttribute('aria-label','Touch Dr. Ian Gobo cartoon to blow out or relight the candles');
+    founderCartoon.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateBlow(); } });
+  }
+
   // The administrator changes the destination in site-config.js.
   const formLink = document.getElementById('google-form-link');
   const status = document.getElementById('form-status');
