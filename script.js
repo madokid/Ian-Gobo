@@ -83,15 +83,21 @@
         photoStage.classList.remove('blowing');
         void photoStage.offsetWidth;
         photoStage.classList.add('blowing');
+        document.querySelector('.main-cake')?.classList.add('breeze-sweep');
         window.setTimeout(() => {
           photoStage.classList.add('candles-out');
           photoStage.classList.remove('blowing');
+          document.querySelector('.main-cake')?.classList.remove('breeze-sweep');
+          // The same breeze also extinguishes the three animated flames on the hero cake.
+          document.querySelectorAll('.main-cake .candle').forEach(candle => candle.classList.add('is-out'));
           candlesOut = true;
           blowing = false;
           blowButton.setAttribute('aria-label', 'Touch image to relight candles');
         }, 1250);
       } else {
         photoStage.classList.remove('candles-out');
+        document.querySelector('.main-cake')?.classList.remove('breeze-sweep');
+        document.querySelectorAll('.main-cake .candle').forEach(candle => candle.classList.remove('is-out'));
         candlesOut = false;
         blowing = false;
         blowButton.setAttribute('aria-label', 'Touch image to send a breeze toward the candles');

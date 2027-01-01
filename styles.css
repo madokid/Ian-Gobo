@@ -189,7 +189,7 @@ h1,h2,h3 { line-height:1.12; }
 @media(max-width:700px){.brand-logo{width:145px;height:54px}.milestone-title{align-items:center;gap:3px}.main-cake{width:108px;height:145px}.hero h1{font-size:clamp(38px,10vw,55px)}.hero h1 .hero-number{font-size:clamp(68px,18vw,96px)}.birthday-interactive-card{gap:12px;padding:16px 12px}.birthday-art{gap:0}.founder-cartoon{width:92px;height:135px}.finale-cake{width:94px;height:130px}.blow-instruction{font-size:clamp(19px,5.4vw,28px)}}
 @media(max-width:380px){.brand-logo{width:124px}.main-cake{width:92px}.birthday-interactive-card{gap:7px}.founder-cartoon{width:78px}.finale-cake{width:82px}.blow-instruction{font-size:18px}}
 
-/* Supplied founder-and-cake photo with a visible breeze travelling from the lips to the candles. */
+/* Founder-and-cake concept image with exactly three animated candle flames and a visible breeze. */
 .birthday-photo-card{flex-direction:column;gap:14px;max-width:900px}
 .birthday-photo-stage{position:relative;width:min(100%,760px);line-height:0;overflow:hidden;border-radius:14px;background:#fff}
 .founder-birthday-photo{display:block;width:100%;height:auto;object-fit:contain}
@@ -202,7 +202,12 @@ h1,h2,h3 { line-height:1.12; }
 @keyframes breezeTravel{0%{stroke-dashoffset:605;opacity:0;stroke-width:3}12%{opacity:.95}78%{opacity:.9}100%{stroke-dashoffset:0;opacity:0;stroke-width:2}}
 .photo-flames{position:absolute;inset:0;pointer-events:none}
 .photo-flames i{position:absolute;width:2.2%;height:4.5%;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 14%,#ffe66a 34%,#ff9b20 68%,rgba(255,145,0,0) 76%);filter:drop-shadow(0 0 9px #ffb52e);animation:flame 1s ease-in-out infinite alternate;transform-origin:50% 90%;}
-.photo-flames i:nth-child(1){left:46.3%;top:23.8%}.photo-flames i:nth-child(2){left:50.8%;top:18.7%}.photo-flames i:nth-child(3){left:57.2%;top:20.1%}.photo-flames i:nth-child(4){left:63.7%;top:18.7%}.photo-flames i:nth-child(5){left:68.7%;top:23.8%}
+.photo-flames i:nth-child(1){left:48.3%;top:23.0%}.photo-flames i:nth-child(2){left:56.3%;top:21.0%}.photo-flames i:nth-child(3){left:65.2%;top:21.0%}
 .birthday-photo-stage.candles-out .photo-flames i{opacity:0;animation:none}
 .birthday-photo-stage.candles-out .photo-flames i::after{content:"〰";position:absolute;left:0;top:-70%;color:#999;font-size:clamp(12px,2vw,22px);animation:smoke 1.2s ease-out forwards}
 @media(max-width:700px){.birthday-photo-card{padding:12px}.birthday-photo-stage{border-radius:9px}}
+
+/* The founder's breeze also sweeps across the unchanged hero cake before its flames go out. */
+.main-cake.breeze-sweep::before{content:"";position:absolute;z-index:4;left:-35%;top:8%;width:170%;height:30%;pointer-events:none;background:repeating-linear-gradient(176deg,transparent 0 10px,rgba(255,255,255,.92) 11px 13px,rgba(247,213,132,.75) 14px 16px,transparent 18px 25px);filter:drop-shadow(0 0 7px rgba(255,239,183,.9));opacity:0;transform:translateX(-35%) scaleX(.35);}
+.main-cake.breeze-sweep::before{animation:heroBreezeSweep 1.15s ease-out forwards}
+@keyframes heroBreezeSweep{0%{opacity:0;transform:translateX(-35%) scaleX(.35)}18%{opacity:.9}78%{opacity:.85}100%{opacity:0;transform:translateX(38%) scaleX(1)}}
