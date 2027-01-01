@@ -201,10 +201,16 @@ h1,h2,h3 { line-height:1.12; }
 .birthday-photo-stage.blowing .line-three{animation:breezeTravel 1.18s .16s ease-out forwards}
 @keyframes breezeTravel{0%{stroke-dashoffset:605;opacity:0;stroke-width:2}12%{opacity:.696}78%{opacity:.60}100%{stroke-dashoffset:0;opacity:0;stroke-width:1.5}}
 .photo-flames{position:absolute;inset:0;pointer-events:none}
-.photo-flames i{position:absolute;width:5.72%;height:8.84%;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 14%,#ffe66a 34%,#ff9b20 68%,rgba(255,145,0,0) 76%);animation:flame 1s ease-in-out infinite alternate;transform-origin:50% 90%;}
-.photo-flames i:nth-child(1){left:44.5%;top:27.7%}.photo-flames i:nth-child(2){left:52.8%;top:27.7%}.photo-flames i:nth-child(3){left:60.5%;top:27.2%}
-.birthday-photo-stage.candles-out .photo-flames i{opacity:0;animation:none}
-.birthday-photo-stage.candles-out .photo-flames i::after{content:"〰";position:absolute;left:0;top:-70%;color:#999;font-size:clamp(12px,2vw,22px);animation:smoke 1.2s ease-out forwards}
+.photo-flames i{position:absolute;width:2.05%;height:3.25%;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 14%,#ffe66a 34%,#ff9b20 68%,rgba(255,145,0,0) 76%);animation:flame 1s ease-in-out infinite alternate;transform-origin:50% 90%;}
+/* Each flame is centred precisely over the visible wick of its matching candle. */
+.photo-flames i:nth-child(1){left:44.25%;top:27.15%}.photo-flames i:nth-child(2){left:52.6%;top:27.15%}.photo-flames i:nth-child(3){left:60.15%;top:26.85%}
+/* Bottom cake: extinguished flames disappear, then each candle emits the same W-shaped smoke cue as the top cake. */
+.birthday-photo-stage.candles-out .photo-flames i{opacity:1;animation:none;background:none;filter:none}
+.birthday-photo-stage.candles-out .photo-flames i::after{content:"〰";position:absolute;left:50%;top:-42%;transform:translateX(-50%);color:#9b9b94;font-family:Arial,sans-serif;font-size:clamp(17px,2.4vw,25px);line-height:1;opacity:.8;animation:smoke 1.3s ease-out forwards}
+.birthday-photo-stage:active,.birthday-photo-stage:focus,.birthday-photo-stage:focus-visible{background:transparent;outline:none;box-shadow:none;filter:none}
+.birthday-photo-stage img{ -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.image-hit-target,.image-hit-target:active,.image-hit-target:focus,.image-hit-target:focus-visible{background:transparent!important;outline:none!important;box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;appearance:none}
+
 @media(max-width:700px){.birthday-photo-card{padding:12px;max-width:calc(100% - 24px)}.birthday-photo-stage{width:100%;border-radius:9px}}
 
 /* The founder's breeze also sweeps across the unchanged hero cake before its flames go out. */
@@ -216,3 +222,9 @@ h1,h2,h3 { line-height:1.12; }
 .image-hit-target{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;opacity:0;cursor:pointer}
 .birthday-photo-stage .photo-flames{z-index:2}
 .birthday-photo-stage .breeze-overlay{z-index:3}
+
+/* Keep the photograph visually unchanged on touch; only the breeze, flames and smoke animate. */
+.birthday-photo-card,.birthday-photo-stage,.founder-birthday-photo{ -webkit-tap-highlight-color:transparent; }
+.birthday-photo-stage:active .founder-birthday-photo,
+.birthday-photo-stage:focus .founder-birthday-photo,
+.birthday-photo-stage:focus-visible .founder-birthday-photo{filter:none!important;opacity:1!important;}
