@@ -190,19 +190,19 @@ h1,h2,h3 { line-height:1.12; }
 @media(max-width:380px){.brand-logo{width:124px}.main-cake{width:92px}.birthday-interactive-card{gap:7px}.founder-cartoon{width:78px}.finale-cake{width:82px}.blow-instruction{font-size:18px}}
 
 /* Founder-and-cake concept image with exactly three animated candle flames and a visible breeze. */
-.birthday-photo-card{flex-direction:column;gap:14px;max-width:900px}
-.birthday-photo-stage{position:relative;width:min(100%,760px);line-height:0;overflow:hidden;border-radius:14px;background:#fff}
+.birthday-photo-card{flex-direction:column;gap:8px;max-width:560px;padding:10px;background:#fff;border:0;box-shadow:none}
+.birthday-photo-stage{position:relative;width:min(100%,528px);line-height:0;overflow:hidden;border-radius:0;background:#fff;cursor:pointer}
 .founder-birthday-photo{display:block;width:100%;height:auto;object-fit:contain}
 .breeze-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
 .birthday-photo-stage.blowing .breeze-overlay{opacity:1}
-.breeze-line{stroke-width:9;stroke-dasharray:85 520;stroke-dashoffset:605;opacity:0}
+.breeze-line{stroke-width:5;stroke-dasharray:85 520;stroke-dashoffset:605;opacity:0}
 .birthday-photo-stage.blowing .line-one{animation:breezeTravel 1.05s ease-out forwards}
 .birthday-photo-stage.blowing .line-two{animation:breezeTravel 1.12s .08s ease-out forwards}
 .birthday-photo-stage.blowing .line-three{animation:breezeTravel 1.18s .16s ease-out forwards}
-@keyframes breezeTravel{0%{stroke-dashoffset:605;opacity:0;stroke-width:3}12%{opacity:.95}78%{opacity:.9}100%{stroke-dashoffset:0;opacity:0;stroke-width:2}}
+@keyframes breezeTravel{0%{stroke-dashoffset:605;opacity:0;stroke-width:2}12%{opacity:.58}78%{opacity:.5}100%{stroke-dashoffset:0;opacity:0;stroke-width:1.5}}
 .photo-flames{position:absolute;inset:0;pointer-events:none}
-.photo-flames i{position:absolute;width:2.2%;height:4.5%;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 14%,#ffe66a 34%,#ff9b20 68%,rgba(255,145,0,0) 76%);filter:drop-shadow(0 0 9px #ffb52e);animation:flame 1s ease-in-out infinite alternate;transform-origin:50% 90%;}
-.photo-flames i:nth-child(1){left:48.3%;top:23.0%}.photo-flames i:nth-child(2){left:56.3%;top:21.0%}.photo-flames i:nth-child(3){left:65.2%;top:21.0%}
+.photo-flames i{position:absolute;width:2.2%;height:3.4%;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 14%,#ffe66a 34%,#ff9b20 68%,rgba(255,145,0,0) 76%);animation:flame 1s ease-in-out infinite alternate;transform-origin:50% 90%;}
+.photo-flames i:nth-child(1){left:44.5%;top:27.7%}.photo-flames i:nth-child(2){left:52.8%;top:27.7%}.photo-flames i:nth-child(3){left:60.5%;top:27.2%}
 .birthday-photo-stage.candles-out .photo-flames i{opacity:0;animation:none}
 .birthday-photo-stage.candles-out .photo-flames i::after{content:"〰";position:absolute;left:0;top:-70%;color:#999;font-size:clamp(12px,2vw,22px);animation:smoke 1.2s ease-out forwards}
 @media(max-width:700px){.birthday-photo-card{padding:12px}.birthday-photo-stage{border-radius:9px}}
@@ -211,3 +211,8 @@ h1,h2,h3 { line-height:1.12; }
 .main-cake.breeze-sweep::before{content:"";position:absolute;z-index:4;left:-35%;top:8%;width:170%;height:30%;pointer-events:none;background:repeating-linear-gradient(176deg,transparent 0 10px,rgba(255,255,255,.92) 11px 13px,rgba(247,213,132,.75) 14px 16px,transparent 18px 25px);filter:drop-shadow(0 0 7px rgba(255,239,183,.9));opacity:0;transform:translateX(-35%) scaleX(.35);}
 .main-cake.breeze-sweep::before{animation:heroBreezeSweep 1.15s ease-out forwards}
 @keyframes heroBreezeSweep{0%{opacity:0;transform:translateX(-35%) scaleX(.35)}18%{opacity:.9}78%{opacity:.85}100%{opacity:0;transform:translateX(38%) scaleX(1)}}
+
+/* The image contains one instruction line; the transparent button keeps the full image touchable without duplicate text. */
+.image-hit-target{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;opacity:0;cursor:pointer}
+.birthday-photo-stage .photo-flames{z-index:2}
+.birthday-photo-stage .breeze-overlay{z-index:3}
